@@ -1,49 +1,31 @@
 services:
   users:
     build: ./services/users
-    container_name: nexora_users
+    container_name: users
     networks:
-      - nexora_net
+      - app_net
 
   payments:
     build: ./services/payments
-    container_name: nexora_payments
+    container_name: payments
     networks:
-      - nexora_net
+      - app_net
 
   orders:
     build: ./services/orders
-    container_name: nexora_orders
-    environment:
-      - PAYMENTS_SERVICE_URL=http://payments:8003/internal/payments/process/
-    depends_on:services:
-  users:
-    build: ./services/users
-    container_name: nexora_users
-    networks:
-      - nexora_net
-
-  payments:
-    build: ./services/payments
-    container_name: nexora_payments
-    networks:
-      - nexora_net
-
-  orders:
-    build: ./services/orders
-    container_name: nexora_orders
+    container_name: orders
     environment:
       - PAYMENTS_SERVICE_URL=http://payments:8003/internal/payments/process/
     depends_on:
       - payments
     networks:
-      - nexora_net
+      - app_net
 
   gateway:
     build:
       context: .
       dockerfile: gateway/Dockerfile
-    container_name: nexora_gateway
+    container_name: gateway
     ports:
       - "8080:80"
     depends_on:
@@ -51,70 +33,8 @@ services:
       - orders
       - payments
     networks:
-      - nexora_net
+      - app_net
 
 networks:
-  nexora_net:
-    driver: bridge
-services:
-  users:
-    build: ./services/users
-    container_name: nexora_users
-    networks:
-      - nexora_net
-
-  payments:
-    build: ./services/payments
-    container_name: nexora_payments
-    networks:
-      - nexora_net
-
-  orders:
-    build: ./services/orders
-    container_name: nexora_orders
-    environment:
-      - PAYMENTS_SERVICE_URL=http://payments:8003/internal/payments/process/
-    depends_on:
-      - payments
-    networks:
-      - nexora_net
-
-  gateway:
-    build:
-      context: .
-      dockerfile: gateway/Dockerfile
-    container_name: nexora_gateway
-    ports:
-      - "8080:80"
-    depends_on:
-      - users
-      - orders
-      - payments
-    networks:
-      - nexora_net
-
-networks:
-  nexora_net:
-    driver: bridge
-
-      - payments
-    networks:
-      - nexora_net
-
-  gateway:
-    build:
-      context: .
-      dockerfile: gateway/Dockerfile
-    container_name: nexora_gateway
-    ports:
-      - "8080:80"
-    depends_on:
-      - users
-      - orders
-      - payments
-    networks:
-      - nexora_net
-
-networks:
-  nexora_net:
+  app_net:
     driver: bridge

@@ -1,0 +1,34 @@
+services:
+  # Public Entry Point (Nginx + React build)
+  - type: web
+    name: gateway
+    runtime: docker
+    dockerfilePath: ./gateway/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: PORT
+        value: "80"
+
+  # Private Users Service
+  - type: pserv
+    name: users
+    runtime: docker
+    dockerfilePath: ./services/users/Dockerfile
+    dockerContext: ./services/users
+
+  # Private Payments Service
+  - type: pserv
+    name: payments
+    runtime: docker
+    dockerfilePath: ./services/payments/Dockerfile
+    dockerContext: ./services/payments
+
+  # Private Orders Service
+  - type: pserv
+    name: orders
+    runtime: docker
+    dockerfilePath: ./services/orders/Dockerfile
+    dockerContext: ./services/orders
+    envVars:
+      - key: PAYMENTS_SERVICE_URL
+        value: http://payments:8003/internal/payments/process/
