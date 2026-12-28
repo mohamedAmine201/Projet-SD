@@ -1,3 +1,4 @@
+import { Icon, Logo } from "../components/Icon";
 import { useState, type FormEvent } from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -35,7 +36,7 @@ export default function LoginPage() {
   return (
     <div className="auth">
       <aside className="brand">
-        <strong className="logo">Nexora</strong>
+        <Logo />
         <div>
           <h1>Your next setup, one checkout away.</h1>
           <ul>{FEATURES.map((f) => <li key={f}><span>✓</span>{f}</li>)}</ul>
@@ -47,7 +48,7 @@ export default function LoginPage() {
       </aside>
       <main>
         <form onSubmit={submit} noValidate>
-          <strong className="logo mobile">Nexora</strong>
+          <span className="mobile"><Logo /></span>
           <h2>{isRegister ? "Create your account" : "Welcome back"}</h2>
           <p className="muted">{isRegister ? "Register to start shopping." : "Sign in to continue shopping."}</p>
           {error && <p className="error" role="alert">{error}</p>}
@@ -58,7 +59,7 @@ export default function LoginPage() {
                   type={f === "password" && !show ? "password" : f === "email" ? "email" : "text"}
                   autoComplete={f === "password" ? (isRegister ? "new-password" : "current-password") : undefined}
                   onChange={(e) => setData({ ...data, [f]: e.target.value })} />
-                {f === "password" && <button type="button" onClick={() => setShow(!show)}>{show ? "Hide" : "Show"}</button>}
+                {f === "password" && <button type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide password" : "Show password"}><Icon name={show ? "eyeOff" : "eye"} /></button>}
               </span>
             </label>
           ))}

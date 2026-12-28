@@ -1,0 +1,31 @@
+.checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.checkout section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.checkout label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+.checkout .check {
+  flex-direction: row;
+  align-items: center;
+  color: var(--muted);
+}
+.checkout .total {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+@media (min-width: 800px) {
+  .checkout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}

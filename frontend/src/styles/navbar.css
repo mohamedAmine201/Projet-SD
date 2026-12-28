@@ -1,0 +1,118 @@
+.nav .burger {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--text);
+  padding: 6px;
+  cursor: pointer;
+}
+.side {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .nav .burger {
+    display: block;
+    order: 1;
+  }
+  .nav .nav-inner {
+    flex-wrap: nowrap;
+    padding-inline: 14px;
+  }
+  .nav .nav-inner nav,
+  .nav .avatar,
+  .nav .menu,
+  .nav .backdrop {
+    display: none;
+  }
+  .nav .cart-btn {
+    margin-left: auto;
+  }
+
+  .side {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: #000a;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s,
+      visibility 0.3s;
+  }
+  .side aside {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(300px, 85%);
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    background: var(--bg);
+    border-left: 1px solid var(--line);
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .side.open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .side.open aside {
+    transform: none;
+  }
+  .side-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .side-head button {
+    background: none;
+    border: 0;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .side aside > a,
+  .side-foot > a,
+  .side-foot > button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .side a.active {
+    background: var(--raised);
+    color: var(--accent);
+  }
+  .side-foot {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .side-who {
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px 8px;
+    overflow-wrap: anywhere;
+  }
+  .side-who small {
+    color: var(--muted);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side,
+  .side aside {
+    transition: none;
+  }
+}

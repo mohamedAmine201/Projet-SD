@@ -1,54 +1,119 @@
-import { useState } from "react";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../api/client";
 import { useCart } from "../context/CartContext";
 import { money } from "../data/products";
-import type { Order } from "../types";
+import { Icon } from "./Icon";
 
 export default function CartDrawer() {
-  const { items, total, open, setOpen, setQty, clear } = useCart();
-  const [fail, setFail] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const { items, count, total, open, setOpen, setQty } = useCart();
   const navigate = useNavigate();
-  if (!open) return null;
-
-  async function checkout() {
-    setBusy(true); setError("");
-    try {
-      const order = await api<Order>("/orders/", { method: "POST", body: JSON.stringify({
-        items: items.map(({ product: p, quantity }) =>
-          ({ product_id: p.id, product_name: p.name, unit_price: p.price, quantity })),
-        simulate_failure: fail,
-      }) });
-      if (order.status === "CONFIRMED") { clear(); setOpen(false); navigate("/orders"); }
-      else setError(`Payment failed for order #${order.id}. Your cart is kept; checking out again creates a new order.`);
-    } catch (e) { setError((e as Error).message); }
-    finally { setBusy(false); }
-  }
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  const left = Math.max(0, 75 - total);
 
   return (
-    <div className="overlay" onClick={() => setOpen(false)}>
-      <aside className="drawer" onClick={(e) => e.stopPropagation()}>
-        <div className="row"><h2>Your cart</h2><button className="btn ghost" onClick={() => setOpen(false)}>Close</button></div>
-        {!items.length && <p className="muted">Your cart is empty. Add something from Products.</p>}
-        {items.map(({ product: p, quantity }) => (
-          <div key={p.id} className="card">
-            <div className="row"><span>{p.name}</span><strong>{money(p.price * quantity)}</strong></div>
-            <div className="row">
-              <div>
-                <button className="btn ghost" aria-label="Decrease" onClick={() => setQty(p.id, quantity - 1)}>−</button>
-                <span className="qty">{quantity}</span>
-                <button className="btn ghost" aria-label="Increase" onClick={() => setQty(p.id, quantity + 1)}>+</button>
+    <div
+      className={open ? "overlay open" : "overlay"}
+      onClick={() => setOpen(false)}
+    >
+      <aside
+        className="drawer"
+        role="dialog"
+        aria-label="Your cart"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <header>
+          <strong>Your cart ({count})</strong>
+          <button
+            className="plain"
+            aria-label="Close cart"
+            onClick={() => setOpen(false)}
+          >
+            <Icon name="x" />
+          </button>
+        </header>
+        <div className="lines">
+          {!items.length && (
+            <p className="muted">
+              Your cart is empty. Add something from the shop.
+            </p>
+          )}
+          {items.map(({ product: p, quantity }) => (
+            <div key={p.id} className="line">
+              <div className="thumb">
+                <Icon name="box" />
               </div>
-              <button className="btn ghost" onClick={() => setQty(p.id, 0)}>Remove</button>
+              <div className="line-body">
+                <div className="row">
+                  <span>{p.name}</span>
+                  <button
+                    className="plain"
+                    aria-label={`Remove ${p.name}`}
+                    onClick={() => setQty(p.id, 0)}
+                  >
+                    <Icon name="trash" />
+                  </button>
+                </div>
+                <div className="row">
+                  <div className="stepper">
+                    <button
+                      aria-label="Decrease"
+                      disabled={quantity === 1}
+                      onClick={() => setQty(p.id, quantity - 1)}
+                    >
+                      −
+                    </button>
+                    <span>{quantity}</span>
+                    <button
+                      aria-label="Increase"
+                      onClick={() => setQty(p.id, quantity + 1)}
+                    >
+                      +
+                    </button>
+                  </div>
+                  <span>{money(p.price * quantity)}</span>
+                </div>
+              </div>
             </div>
+          ))}
+        </div>
+        <footer>
+          {!!items.length && (
+            <>
+              <p className="ship">
+                <Icon name="truck" />
+                {left
+                  ? `${money(left)} away from free shipping`
+                  : "You've unlocked free shipping"}
+              </p>
+              <div className="meter">
+                <i style={{ width: `${Math.min(100, total / 0.75)}%` }} />
+              </div>
+            </>
+          )}
+          <div className="row">
+            <strong>Subtotal</strong>
+            <strong>{money(total)}</strong>
           </div>
-        ))}
-        <div className="row"><span>Total</span><strong>{money(total)}</strong></div>
-        <label><input type="checkbox" checked={fail} onChange={(e) => setFail(e.target.checked)} /> Simulate Payment Failure</label>
-        {error && <p className="error" role="alert">{error}</p>}
-        <button className="btn" disabled={busy || !items.length} onClick={checkout}>{busy ? "Processing…" : "Checkout & Pay"}</button>
+          <div className="actions">
+            <button className="btn ghost" onClick={() => setOpen(false)}>
+              Keep shopping
+            </button>
+            <button
+              className="btn"
+              disabled={!items.length}
+              onClick={() => {
+                setOpen(false);
+                navigate("/checkout");
+              }}
+            >
+              Checkout
+            </button>
+          </div>
+        </footer>
       </aside>
     </div>
   );

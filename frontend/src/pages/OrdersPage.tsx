@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { api, list } from "../api/client";
-import { money } from "../data/products";
+import { Icon } from "../components/Icon";
+import StatusBadge from "../components/StatusBadge";
+import { money, products } from "../data/products";
 import type { Order } from "../types";
 
 export default function OrdersPage() {
@@ -16,24 +18,38 @@ export default function OrdersPage() {
   }
 
   return (
-    <>
-      <h1>Orders</h1>
+    <div className="narrow">
+      <h1>Your orders</h1>
+      <p className="muted">Follow the status of your orders here.</p>
       {error && <p className="error" role="alert">{error}</p>}
       {!orders && !error && <p className="muted">Loading…</p>}
       {orders?.length === 0 && <p className="muted">No orders yet.</p>}
-      {orders?.map((o) => (
-        <article key={o.id} className="card">
-          <div className="row"><h3>Order #{o.id}</h3><span className={`badge ${o.status}`}>{o.status}</span></div>
-          {o.created_at && <small className="muted">{new Date(o.created_at).toLocaleString()}</small>}
-          {o.items.map((i, n) => (
-            <div key={n} className="row muted"><span>{i.quantity} × {i.product_name} at {money(i.unit_price)}</span>
-              <span>{money(Number(i.unit_price) * i.quantity)}</span></div>
-          ))}
-          <div className="row"><strong>Total {money(o.total_amount ?? o.items.reduce((s, i) => s + Number(i.unit_price) * i.quantity, 0))}</strong>
-            {(o.status === "PENDING" || o.status === "PAYMENT_FAILED") &&
-              <button className="btn ghost" onClick={() => cancel(o.id)}>Cancel</button>}</div>
-        </article>
-      ))}
-    </>
+      {orders?.map((o) => {
+        const qty = o.items.reduce((s, i) => s + i.quantity, 0);
+        const total = o.total_amount ?? o.items.reduce((s, i) => s + Number(i.unit_price) * i.quantity, 0);
+        return (
+          <article key={o.id} className="card order">
+            <div className="row top">
+              <div><h3>Order {o.id}</h3>{o.created_at && <small className="muted">Placed on {new Date(o.created_at).toLocaleDateString("en-US", { dateStyle: "medium" })}</small>}</div>
+              <StatusBadge status={o.status} />
+            </div>
+            <div className="row">
+              <div className="thumbs">{o.items.map((i, n) => {
+                const image = products.find((p) => p.id === i.product_id)?.image;
+                return image ? <img key={n} src={image} alt={i.product_name} title={i.product_name} /> : null;
+              })}</div>
+              <div className="sum"><small className="muted">{qty} {qty === 1 ? "item" : "items"}</small><strong>{money(total)}</strong></div>
+            </div>
+            <div className="row">
+              <details><summary>View details</summary>
+                {o.items.map((i, n) => <p key={n} className="muted">{i.quantity} × {i.product_name} at {money(i.unit_price)}</p>)}
+              </details>
+              {(o.status === "PENDING" || o.status === "PAYMENT_FAILED") &&
+                <button className="btn ghost" onClick={() => cancel(o.id)}><Icon name="cancel" />Cancel order</button>}
+            </div>
+          </article>
+        );
+      })}
+    </div>
   );
 }

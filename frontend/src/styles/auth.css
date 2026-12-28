@@ -1,5 +1,5 @@
 .auth { display:grid; min-height:100vh; }
-.brand { display:none; flex-direction:column; justify-content:space-between; padding:48px; background:linear-gradient(135deg,#2563EB,#3B82F6); }
+.brand { display:none; flex-direction:column; justify-content:space-between; padding:48px; background:linear-gradient(135deg,#155dfc,#2b7fff); }
 .brand h1 { font-size:2.25rem; max-width:14em; }
 .brand ul { list-style:none; padding:0; margin-top:32px; }
 .brand li { display:flex; gap:12px; margin:16px 0; }
@@ -15,7 +15,7 @@
 .field { display:flex; position:relative; }
 .field input { width:100%; }
 .field button, .link { background:none; border:0; color:var(--muted); cursor:pointer; font:inherit; }
-.field button { position:absolute; right:8px; top:10px; }
+.field button { position:absolute; right:8px; top:11px; }
 .link { color:var(--primary); padding:0; }
 .center { text-align:center; }
-@media (min-width:1024px) { .auth { grid-template-columns:1fr 1fr; } .brand { display:flex; } .logo.mobile { display:none; } }
+@media (min-width:1024px) { .auth { grid-template-columns:1fr 1fr; } .brand { display:flex; } .auth .mobile { display:none; } }

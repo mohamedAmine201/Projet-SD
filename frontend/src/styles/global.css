@@ -1,16 +1,20 @@
-:root { --bg:#0B0F19; --surface:#111827; --raised:#1E293B; --primary:#3B82F6; --hover:#2563EB; --muted:#94A3B8; --text:#F8FAFC; --red:#F87171; --green:#4ADE80; --amber:#FBBF24; color-scheme:dark; }
+:root { --bg:#0a0c10; --band:#0f1217; --surface:#14171e; --raised:#1b2438; --line:#262a33; --primary:#155dfc; --hover:#1a50d9; --accent:#51a2ff; --muted:#99a1af; --text:#f3f4f6; --red:#f87171; color-scheme:dark; }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,sans-serif; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 Inter,system-ui,sans-serif; }
 h1,h2,h3 { line-height:1.2; margin:.4em 0; }
-input:not([type=checkbox]) { background:var(--raised); color:var(--text); border:1px solid #334155; border-radius:8px; padding:10px 12px; font:inherit; }
-:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
-.btn { background:var(--primary); color:#fff; border:1px solid transparent; border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer; text-decoration:none; }
+a { color:inherit; text-decoration:none; }
+input:not([type=checkbox],[type=radio]), select { background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font:inherit; }
+input[type=radio], input[type=checkbox] { accent-color:var(--primary); }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--primary); color:#fff; border:1px solid transparent; border-radius:12px; padding:9px 16px; font:inherit; cursor:pointer; }
 .btn:hover { background:var(--hover); }
 .btn:disabled { opacity:.5; cursor:default; }
-.btn.ghost { background:transparent; border-color:#334155; }
+.btn.ghost { background:transparent; border-color:var(--line); }
 .btn.ghost:hover { background:var(--raised); }
-.btn.light { background:#fff; color:#1D4ED8; }
 .muted { color:var(--muted); }
 .error { color:var(--red); }
 .row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:6px 0; }
-.logo { font-size:1.4rem; }
+.icon { width:20px; height:20px; flex:none; vertical-align:middle; }
+.logo { display:inline-flex; align-items:center; gap:10px; font-size:1.15rem; font-weight:700; }
+.logo b { width:32px; height:32px; border-radius:10px; background:var(--primary); color:#fff; display:grid; place-items:center; }
+.brand .logo b { background:#fff; color:var(--primary); }

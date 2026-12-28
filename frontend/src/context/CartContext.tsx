@@ -18,10 +18,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   useEffect(() => localStorage.setItem("cart", JSON.stringify(items)), [items]);
 
-  const add = (p: Product) => setItems((list) =>
+  const add = (p: Product) => { setOpen(true); setItems((list) =>
     list.some((i) => i.product.id === p.id)
       ? list.map((i) => i.product.id === p.id ? { ...i, quantity: i.quantity + 1 } : i)
-      : [...list, { product: p, quantity: 1 }]);
+      : [...list, { product: p, quantity: 1 }]); };
   const setQty = (id: number, q: number) => setItems((list) =>
     q < 1 ? list.filter((i) => i.product.id !== id)
           : list.map((i) => i.product.id === id ? { ...i, quantity: q } : i));

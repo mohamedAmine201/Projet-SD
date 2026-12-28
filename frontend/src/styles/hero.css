@@ -1,0 +1,115 @@
+.lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+  padding: 40px 0 64px;
+}
+.lead h1 {
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin: 18px 0;
+}
+.lead em {
+  font-style: normal;
+  color: var(--accent);
+}
+.lead p {
+  color: var(--muted);
+  font-size: 18px;
+}
+.lead-pill {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: var(--raised);
+  font-size: 13px;
+}
+.lead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 32px 0 24px;
+}
+.lead-actions .btn {
+  padding: 12px 24px;
+  font-weight: 600;
+}
+.lead > div > small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+/* First image spans both rows */
+.mosaic {
+  display: grid;
+  grid-template-columns: minmax(0, 31fr) minmax(0, 20fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  height: 460px;
+}
+.mosaic figure {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.mosaic figure:first-child {
+  grid-row: span 2;
+}
+.mosaic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mosaic .tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: #0f1217dd;
+  font-size: 12px;
+}
+.mosaic figcaption {
+  position: absolute;
+  inset: auto 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #111317e0;
+  font-size: 13px;
+}
+.mosaic figcaption div {
+  min-width: 0;
+}
+.mosaic strong,
+.mosaic figcaption small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mosaic figcaption small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.mosaic b {
+  color: var(--accent);
+}
+@media (min-width: 900px) {
+  .lead {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+}
